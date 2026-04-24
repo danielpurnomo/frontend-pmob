@@ -12,7 +12,9 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text("PROFIL SAYA", style: TextStyle(letterSpacing: 2, fontSize: 14, fontWeight: FontWeight.bold)),
+        title: const Text("PROFIL SAYA",
+            style: TextStyle(
+                letterSpacing: 2, fontSize: 14, fontWeight: FontWeight.bold)),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -25,17 +27,28 @@ class ProfileScreen extends StatelessWidget {
               child: Icon(Icons.person, size: 50, color: AppColors.gray),
             ),
             const SizedBox(height: 16),
-            const Text("Daniel Purnomo", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            const Text("Daniel Purnomo",
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            const Text("user@ambatysm.com", style: TextStyle(color: AppColors.gray)),
+            const Text("user@ambatysm.com",
+                style: TextStyle(color: AppColors.gray)),
+            const SizedBox(height: 4),
+            // Penambahan tampilan alamat hardcode di bawah email
+            const Text(
+              "Jl. Dharmawangsa Dalam, Surabaya",
+              style: TextStyle(color: AppColors.gray, fontSize: 12),
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: 32),
-            
-            // Menu-menu profil (Nantinya bisa diisi Edit Profile, Alamat, dll)
+
+            // Menu-menu profil
             ListTile(
               leading: const Icon(Icons.location_on_outlined),
               title: const Text('Alamat Pengiriman'),
+              subtitle: const Text(
+                  "Jl. Dharmawangsa Dalam, Surabaya"), // Alamat hardcode
               trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-              onTap: () {}, // TODO: Bikin halaman alamat
+              onTap: () {}, // TODO: Implementasi navigasi ke manajemen alamat
             ),
             const Divider(),
             ListTile(
@@ -45,9 +58,9 @@ class ProfileScreen extends StatelessWidget {
               onTap: () {},
             ),
             const Divider(),
-            
+
             const SizedBox(height: 40),
-            // Tombol Logout Beneran
+            // Tombol Logout
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
@@ -56,35 +69,38 @@ class ProfileScreen extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
                 onPressed: () {
-                  // LOGIKA LOGOUT: Balik ke LoginScreen dan hapus riwayat halaman
                   Navigator.pushAndRemoveUntil(
                     context,
                     MaterialPageRoute(builder: (context) => const LoginScreen()),
                     (route) => false,
                   );
                 },
-                child: const Text("LOGOUT", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                child: const Text("LOGOUT",
+                    style:
+                        TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
               ),
             ),
           ],
         ),
       ),
-      // Navigasi Bawah biar seragam sama halaman lain
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 2, // Index 2 karena ini halaman Profil
+        currentIndex: 2,
         selectedItemColor: AppColors.dark,
         unselectedItemColor: AppColors.grayLight,
         onTap: (index) {
           if (index == 0) {
-            Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const OrdersScreen()));
+            Navigator.pushReplacement(
+                context, MaterialPageRoute(builder: (_) => const OrdersScreen()));
           } else if (index == 1) {
-            Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const HomeUserScreen()));
+            Navigator.pushReplacement(
+                context, MaterialPageRoute(builder: (_) => const HomeUserScreen()));
           }
         },
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.inventory_2_outlined), label: 'Pesanan'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.inventory_2_outlined), label: 'Pesanan'),
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Beranda'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profil'), // Icon aktif
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profil'),
         ],
       ),
     );

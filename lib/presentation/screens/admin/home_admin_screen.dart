@@ -4,6 +4,8 @@ import 'package:ambatysm/data/models/product_model.dart';
 import 'package:ambatysm/data/services/product_service.dart';
 import 'package:ambatysm/presentation/widgets/product_card.dart';
 import 'package:ambatysm/presentation/screens/admin/product_form_screen.dart';
+import 'package:ambatysm/presentation/screens/admin/order_admin_screen.dart';
+import 'package:ambatysm/presentation/screens/auth/login_screen.dart';
 
 class HomeAdminScreen extends StatefulWidget {
   const HomeAdminScreen({super.key});
@@ -35,8 +37,20 @@ class _HomeAdminScreenState extends State<HomeAdminScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("AMBATYSM ADMIN", style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.accentRed)),
-        actions: [IconButton(onPressed: () {}, icon: const Icon(Icons.logout, color: AppColors.accentRed))],
+        title: const Text("AMBATYSM ADMIN", 
+          style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.accentRed)),
+        actions: [
+          IconButton(
+            onPressed: () {
+              Navigator.pushAndRemoveUntil(
+                context, 
+                MaterialPageRoute(builder: (_) => const LoginScreen()), 
+                (route) => false
+              );
+            }, 
+            icon: const Icon(Icons.logout, color: AppColors.accentRed)
+          )
+        ],
       ),
       body: FutureBuilder<List<ProductModel>>(
         future: _productsFuture,
@@ -53,7 +67,7 @@ class _HomeAdminScreenState extends State<HomeAdminScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text("Total: ${products.length} Produk"),
+                    Text("Total: ${products.length} Produk", style: const TextStyle(fontWeight: FontWeight.bold)),
                     ElevatedButton.icon(
                       onPressed: () async {
                         final refresh = await Navigator.push(context, MaterialPageRoute(builder: (_) => const ProductFormScreen()));
@@ -69,7 +83,12 @@ class _HomeAdminScreenState extends State<HomeAdminScreen> {
               Expanded(
                 child: GridView.builder(
                   padding: const EdgeInsets.all(16),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, childAspectRatio: 0.65, crossAxisSpacing: 10, mainAxisSpacing: 10),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2, 
+                    childAspectRatio: 0.65, 
+                    crossAxisSpacing: 10, 
+                    mainAxisSpacing: 10
+                  ),
                   itemCount: products.length,
                   itemBuilder: (context, index) {
                     return ProductCard(
@@ -88,6 +107,19 @@ class _HomeAdminScreenState extends State<HomeAdminScreen> {
             ],
           );
         },
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: 0,
+        selectedItemColor: AppColors.accentRed,
+        onTap: (idx) {
+          if (idx == 1) {
+            Navigator.push(context, MaterialPageRoute(builder: (_) => const OrderAdminScreen()));
+          }
+        },
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.inventory), label: "Produk"),
+          BottomNavigationBarItem(icon: Icon(Icons.shopping_basket), label: "Pesanan"),
+        ],
       ),
     );
   }

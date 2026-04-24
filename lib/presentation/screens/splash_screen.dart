@@ -20,17 +20,20 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   _navigateToNext() async {
-    await Future.delayed(const Duration(milliseconds: 2500)); 
+    await Future.delayed(const Duration(milliseconds: 2500));
     if (!mounted) return;
 
     if (AuthService.isLoggedIn) {
       if (AuthService.isAdmin) {
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const HomeAdminScreen()));
+        Navigator.pushReplacement(
+            context, MaterialPageRoute(builder: (_) => const HomeAdminScreen()));
       } else {
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const HomeUserScreen()));
+        Navigator.pushReplacement(
+            context, MaterialPageRoute(builder: (_) => const HomeUserScreen()));
       }
     } else {
-      Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const LoginScreen()));
+      Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (_) => const LoginScreen()));
     }
   }
 
@@ -42,17 +45,20 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Pastikan file logo.png ada di assets/images/
+            // Menggunakan gambar produk utama sebagai identitas brand di splash
             Image.asset(
-              'assets/images/logo.png', 
-              width: 150, 
-              errorBuilder: (context, error, stackTrace) => const Icon(Icons.shopping_bag, size: 100, color: AppColors.dark),
+              'assets/images/amba.jpeg',
+              width: 180,
+              errorBuilder: (context, error, stackTrace) =>
+                  const Icon(Icons.shopping_bag, size: 100, color: AppColors.dark),
             ),
             const SizedBox(height: 20),
-            const Text(
-              "AMBATYSM", 
-              style: TextStyle(fontFamily: 'Italiana', fontSize: 32, fontWeight: FontWeight.bold, letterSpacing: 4)
-            ),
+            const Text("AMBATYSM",
+                style: TextStyle(
+                    fontFamily: 'Italiana',
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 4)),
           ],
         ),
       ),
